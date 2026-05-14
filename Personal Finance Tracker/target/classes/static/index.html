@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Finance Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+            </svg>
+            <span>FinanceAI</span>
+        </div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard" onclick="showPage('dashboard', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Dashboard
+        </a>
+        <a href="#" class="nav-item" data-page="transactions" onclick="showPage('transactions', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+                <line x1="8" y1="18" x2="21" y2="18"/>
+                <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/>
+                <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Transactions
+        </a>
+        <a href="#" class="nav-item" data-page="ai" onclick="showPage('ai', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+            </svg>
+            AI Advisor
+        </a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="user-avatar">F</div>
+        <div class="user-info">
+            <span class="user-name">Finance Tracker</span>
+            <span class="user-sub">Personal</span>
+        </div>
+    </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+        <button class="menu-btn" onclick="toggleSidebar()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+        </button>
+        <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        <div class="topbar-actions">
+            <button class="btn btn-primary" onclick="openModal()">+ Add Transaction</button>
+        </div>
+    </header>
+
+    <!-- Dashboard Page -->
+    <section class="page active" id="page-dashboard">
+        <!-- Summary Cards -->
+        <div class="cards-grid">
+            <div class="card card-balance">
+                <div class="card-label">Net Balance</div>
+                <div class="card-value" id="netBalance">$0.00</div>
+                <div class="card-sub" id="savingsRateLabel">Savings Rate: 0%</div>
+            </div>
+            <div class="card card-income">
+                <div class="card-label">Total Income</div>
+                <div class="card-value" id="totalIncome">$0.00</div>
+                <div class="card-sub">All time earnings</div>
+            </div>
+            <div class="card card-expense">
+                <div class="card-label">Total Expenses</div>
+                <div class="card-value" id="totalExpenses">$0.00</div>
+                <div class="card-sub">All time spending</div>
+            </div>
+            <div class="card card-savings">
+                <div class="card-label">Savings Rate</div>
+                <div class="card-value" id="savingsRate">0%</div>
+                <div class="card-sub">Income saved</div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="charts-row">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Monthly Overview</h3>
+                    <span class="chart-sub">Income vs Expenses</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Expense Breakdown</h3>
+                    <span class="chart-sub">By Category</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="section-card">
+            <div class="section-header">
+                <h3>Recent Transactions</h3>
+                <button class="btn btn-ghost" onclick="showPage('transactions', document.querySelector('[data-page=transactions]'))">View All</button>
+            </div>
+            <div id="recentTransactions">
+                <div class="empty-state">No transactions yet. Add one to get started!</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transactions Page -->
+    <section class="page" id="page-transactions">
+        <div class="section-card">
+            <div class="section-header">
+                <h3>All Transactions</h3>
+                <div class="filter-group">
+                    <select id="filterType" onchange="loadTransactions()">
+                        <option value="">All Types</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                    <select id="filterCategory" onchange="loadTransactions()">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+            </div>
+            <div id="transactionsList">
+                <div class="empty-state">No transactions found.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Advisor Page -->
+    <section class="page" id="page-ai">
+        <div class="ai-layout">
+            <!-- AI Insights Card -->
+            <div class="ai-insights-card">
+                <div class="ai-insights-header">
+                    <div class="ai-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                        </svg>
+                        AI Insights
+                    </div>
+                    <button class="btn btn-outline" id="insightsBtn" onclick="loadInsights()">Generate Insights</button>
+                </div>
+                <div id="insightsContent" class="insights-content">
+                    <div class="ai-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+                        </svg>
+                        <p>Click "Generate Insights" to get AI-powered analysis of your finances</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Window -->
+            <div class="chat-card">
+                <div class="chat-header">
+                    <div class="chat-title">
+                        <div class="ai-dot"></div>
+                        Financial AI Chat
+                    </div>
+                    <span class="chat-sub">Ask anything about your finances</span>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-message assistant">
+                        <div class="chat-bubble">
+                            Hello! I'm your personal finance AI advisor. I have access to your financial data and can help you with budgeting, savings strategies, and spending analysis. What would you like to know?
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-row">
+                    <input type="text" id="chatInput" placeholder="Ask about your finances..." onkeydown="handleChatKey(event)">
+                    <button class="send-btn" onclick="sendChat()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Add/Edit Transaction Modal -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Transaction</h2>
+            <button class="modal-close" onclick="closeModal()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <form id="transactionForm" onsubmit="submitTransaction(event)">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Title *</label>
+                    <input type="text" id="txTitle" placeholder="e.g., Monthly Salary" required>
+                </div>
+                <div class="form-group">
+                    <label>Amount *</label>
+                    <input type="number" id="txAmount" step="0.01" min="0.01" placeholder="0.00" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Type *</label>
+                    <select id="txType" required onchange="updateCategories()">
+                        <option value="">Select type</option>
+                        <option value="INCOME">Income</option>
+                        <option value="EXPENSE">Expense</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="txCategory" required>
+                        <option value="">Select category</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="txDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <input type="text" id="txDescription" placeholder="Optional note">
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">Save Transaction</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

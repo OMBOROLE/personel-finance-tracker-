@@ -1,0 +1,10 @@
+# Copy this file to application-local.properties and fill in your values.
+# application-local.properties is excluded from git — never commit real credentials.
+
+# MySQL
+spring.datasource.url=jdbc:mysql://localhost:3306/personal_finance_tracker?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.datasource.username=root
+spring.datasource.password=your_mysql_password_here
+
+# Anthropic AI — get your key at https://console.anthropic.com
+anthropic.api.key=sk-ant-...your-key-here...
